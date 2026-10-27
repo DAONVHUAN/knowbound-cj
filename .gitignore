@@ -1,0 +1,44 @@
+# Build / IDE
+target/
+build/
+out/
+.idea/
+.vscode/
+*.iml
+.DS_Store
+Thumbs.db
+
+# Env & secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Logs & caches
+*.log
+.cache/
+.tmp/
+_tmp_*/
+
+# Python reference / local tooling (if any)
+.venv/
+__pycache__/
+.pytest_cache/
+*.pyc
+
+# Node (teacher SSR tooling, if any)
+node_modules/
+dist/
+coverage/
+
+# Cangjie / cjpm
+*.cjo
+*.bc
+*.o
+*.a
+*.so
+*.dylib
+*.dll
+*.exe
+.cjpm/
