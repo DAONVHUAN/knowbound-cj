@@ -1,0 +1,63 @@
+# AgentArts「创建插件」用的接口草案（导入时按控制台字段映射）
+# 后端由仓颉 Runner 实现；本地开发可先用 mock。
+
+openapi: 3.0.3
+info:
+  title: KnowBound Cangjie Compile Plugin
+  version: 0.1.0
+servers:
+  - url: https://YOUR_RUNNER_PUBLIC_BASE
+paths:
+  /v1/runner/compile:
+    post:
+      operationId: compile_cangjie
+      summary: 在隔离环境中编译/运行仓颉源码并返回结构化结果
+      description: |
+        不可信代码必须在无外网沙箱执行。超时、资源限制时 timed_out / resource_limited 为 true。
+        Agent 不得在工具失败时编造编译输出。
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [submission_id, source_files]
+              properties:
+                submission_id:
+                  type: string
+                source_files:
+                  type: array
+                  minItems: 1
+                  items:
+                    type: object
+                    required: [path, content]
+                    properties:
+                      path:
+                        type: string
+                        description: 相对工作区路径，如 src/main.cj
+                      content:
+                        type: string
+                command:
+                  type: array
+                  items: { type: string }
+                  default: ["cjc", "src/main.cj", "-o", "main"]
+                timeout_seconds:
+                  type: integer
+                  minimum: 1
+                  maximum: 30
+                  default: 5
+      responses:
+        "200":
+          description: 执行结果
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [submission_id, stdout, stderr, timed_out]
+                properties:
+                  submission_id: { type: string }
+                  exit_code: { type: integer, nullable: true }
+                  stdout: { type: string }
+                  stderr: { type: string }
+                  timed_out: { type: boolean }
+                  resource_limited: { type: boolean }

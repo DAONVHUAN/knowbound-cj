@@ -42,3 +42,5 @@ coverage/
 *.dll
 *.exe
 .cjpm/
+_cjc_smoke*/
+services/knowledge/cjpm.toml.stdx.bak

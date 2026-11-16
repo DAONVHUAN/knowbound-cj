@@ -1,0 +1,56 @@
+openapi: 3.0.3
+info:
+  title: KnowBound Misconception Lookup Plugin
+  version: 0.1.0
+servers:
+  - url: https://YOUR_API_PUBLIC_BASE
+paths:
+  /v1/knowledge/misconceptions/search:
+    post:
+      operationId: lookup_misconception
+      summary: 按编译诊断或关键词检索已批准误区证据
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                course_id:
+                  type: string
+                  default: cangjie-language-design
+                compiler_snippet:
+                  type: string
+                  description: 去除 ANSI 后的编译器输出片段
+                query:
+                  type: string
+                limit:
+                  type: integer
+                  default: 5
+      responses:
+        "200":
+          description: 仅返回 approved 误区
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  items:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        misconception_id: { type: string }
+                        title: { type: string }
+                        root_concept_id: { type: string }
+                        explanation: { type: string }
+                        trigger_patterns:
+                          type: array
+                          items: { type: string }
+                        hint_ladder:
+                          type: array
+                          items:
+                            type: object
+                            properties:
+                              level: { type: integer }
+                              outline: { type: string }

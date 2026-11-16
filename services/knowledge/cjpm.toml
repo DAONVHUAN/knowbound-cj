@@ -1,0 +1,11 @@
+[package]
+  cjc-version = "1.2.0"
+  name = "knowbound_knowledge"
+  description = "KnowBound-CJ course knowledge seed checker"
+  version = "0.1.0"
+  output-type = "executable"
+
+[dependencies]
+
+[target.x86_64-w64-mingw32.bin-dependencies]
+    path-option = ["C:\\Users\\18244\\.cangjie\\stdx\\cangjie-stdx-windows-x64-1.2.0-beta.02.1\\dynamic\\stdx"]
