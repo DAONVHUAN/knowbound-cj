@@ -1,0 +1,28 @@
+{
+  "name": "knowbound-cj-web",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=24" },
+  "scripts": {
+    "prepare:seed": "node scripts/prepare-seed.mjs",
+    "predev": "npm run prepare:seed",
+    "dev": "vite --host 127.0.0.1 --port 5173 --strictPort",
+    "prebuild": "npm run prepare:seed",
+    "build": "tsc --noEmit && vite build",
+    "pretypecheck": "npm run prepare:seed",
+    "typecheck": "tsc --noEmit",
+    "pretest": "npm run prepare:seed",
+    "test": "node --test tests/*.test.ts",
+    "test:e2e": "playwright test"
+  },
+  "dependencies": { "react": "^19.2.0", "react-dom": "^19.2.0" },
+  "devDependencies": {
+    "@playwright/test": "^1.56.1",
+    "@types/node": "^24.0.0",
+    "@types/react": "^19.2.0",
+    "@types/react-dom": "^19.2.0",
+    "typescript": "~5.9.3",
+    "vite": "^8.0.0"
+  }
+}
